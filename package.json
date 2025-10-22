@@ -1,7 +1,7 @@
 {
-  "name": "hello-world-extension",
-  "displayName": "Hello World Extension",
-  "description": "A simple Hello World VS Code extension",
+  "name": "vscode-mcp-cursor-extension",
+  "displayName": "VS Code MCP Cursor Extension",
+  "description": "VS Code extension with MCP server for cursor control",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.80.0"
@@ -14,8 +14,12 @@
   "contributes": {
     "commands": [
       {
-        "command": "hello-world.helloWorld",
-        "title": "Hello World"
+        "command": "vscode-mcp.startServer",
+        "title": "Start MCP Server"
+      },
+      {
+        "command": "vscode-mcp.stopServer",
+        "title": "Stop MCP Server"
       }
     ]
   },
@@ -26,6 +30,9 @@
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src --ext ts",
     "test": "node ./out/test/runTest.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4"
   },
   "devDependencies": {
     "@types/vscode": "^1.80.0",
